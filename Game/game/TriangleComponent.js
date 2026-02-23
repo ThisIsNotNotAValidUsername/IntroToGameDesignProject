@@ -1,38 +1,30 @@
 class TriangleComponent extends Component {
+    speed = 120
+
+    timeSinceLastFire = 0
+    timeBetweenFire = 1
+
     start() {
 
     }
     update() {
-        let moveSpeed = 5
-
         if(Input.keysDown.includes("ArrowRight") || Input.keysDown.includes("KeyD")) {
-            this.transform.position.x += moveSpeed
+            this.transform.position.x += Time.deltaTime * this.speed
         }
         if(Input.keysDown.includes("ArrowLeft") || Input.keysDown.includes("KeyA")) {
-            this.transform.position.x -= moveSpeed
+            this.transform.position.x -= Time.deltaTime * this.speed
         }
         if(Input.keysDown.includes("ArrowUp") || Input.keysDown.includes("KeyW")) {
-            this.transform.position.y -= moveSpeed
+            this.transform.position.y -= Time.deltaTime * this.speed
         }
         if(Input.keysDown.includes("ArrowDown") || Input.keysDown.includes("KeyS")) {
-            this.transform.position.y += moveSpeed
+            this.transform.position.y += Time.deltaTime * this.speed
         }
-    }
-    draw(ctx) {
-        ctx.save()
-        ctx.translate(this.transform.position.x, this.transform.position.y)
 
-        ctx.beginPath()
-
-        let x = 0
-        let y = 0
-
-        ctx.moveTo(x, y)
-        ctx.lineTo(x+100, y)
-        ctx.lineTo(x+50, y-100)
-        ctx.closePath()
-
-        ctx.stroke()
-        ctx.restore()
+        this.timeSinceLastFire += Time.deltaTime
+        if(this.timeSinceLastFire >= this.timeBetweenFire) {
+            this.timeSinceLastFire = 0
+            instantiate(new LaserGameObject(), this.transform.position.clone())
+        }
     }
 }

@@ -1,5 +1,7 @@
 class Input {
     static keysDown = []
+    static mousePosition = new Vector2(0, 0)
+
 
     static keyDown(event) {
         Input.keysDown.push(event.code)
@@ -17,5 +19,9 @@ class Input {
                 }
             }
         )
+    }
+
+    static mouseMove(event) {
+        Input.mousePosition = new Vector2(event.clientX, event.clientY)
     }
 }
