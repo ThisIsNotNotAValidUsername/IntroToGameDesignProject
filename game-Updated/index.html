@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- To-Do: -->
+<!-- Create the EnemyWaveManagerGameObject and Component -->
+<!-- Create an upgrade system that procs after each wave -->
+
+<!-- Make the player vulnerable + have life regen -->
+<!-- Add Healthbars to Enemies and player -->
+<!-- Create a death screen -->
+<!-- Make the WeaponComponent better, look to the BehaviorTree.js as an example -->
+<!-- Add some noise to the terrain to make moving more noticable -->
+<!-- Fix Beam object first frame going past enemy -->
+<!-- Make stronger enemies more common as waves go on, maybe have a MaxWave value on enemies? -->
+<!-- Turn the DeathEffect pieces into a more complete particleSystem -->
+<!-- Make an enemy that circles the player and shoots a projectile -->
+<!-- Change the beam to have a slighlty nicer end? Like a Trapezoidal end. Alternatively, just add some particles on-hit -->
+<!-- Do a countdowntimer in big bold letters with grayed background for next wave? -->
+<!-- Have a popup saying which wave it is every time a new wave occurs? Could also have this as a loading bar of some sort near the WaveCounter -->
+<!-- Create a way to save/load a run? Likely auto-save after each roundEnd and only save 1 game at a time (like Noita) -->
+<!-- Add the Glossary Section with information on each enemy, upgrades, etc. -->
+<!-- Fix the cursor change for MainScene to only work on that scene as opposed to staying forever -->
+
+<html>
+    <head>
+        <title>Horde Shooter</title>
+        <style>
+            * {
+                margin: 0;
+                overflow: hidden;
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="canv"></canvas>
+        <script src="./engine/Component.js"></script>
+        <script src="./engine/Engine.js"></script>
+        <script src="./engine/GameObject.js"></script>
+        <script src="./engine/Scene.js"></script>
+        <script src="./engine/SceneManager.js"></script>
+        <script src="./engine/Vector2.js"></script>
+        <script src="./engine/Input.js"></script>
+        <script src="./engine/Collisions.js"></script>
+        <script src="./engine/Time.js"></script>
+        <script src="./engine/Mathf.js"></script>
+        <script src="./engine/BehaviorTree.js"></script>
+        
+        <script src="./engine/components/Transform.js"></script>
+        <script src="./engine/components/Collider.js"></script>
+        <script src="./engine/components/TextLabel.js"></script>
+        <script src="./engine/components/Polygon.js"></script>
+        <script src="./engine/components/RigidBody.js"></script>
+        <script src="./engine/components/Weapon.js"></script>
+        <script src="./engine/components/Camera.js"></script>
+
+        <script src="./engine/weapon components/Projectile.js"></script>
+        <script src="./engine/weapon components/Orbit.js"></script>
+        <script src="./engine/weapon components/Beam.js"></script>
+
+        <script src="./game/Colors.js"></script>
+        <script src="./game/Globals.js"></script>
+
+        <script src="./game/MainScene.js"></script>
+        <script src="./game/MainSceneUIGameObject.js"></script>
+        <script src="./game/MainSceneUIComponent.js"></script>
+
+        <script src="./game/UpgradeScene.js"></script>
+
+        <script src="./game/TitleScene.js"></script>
+        
+        <script src="./game/AdminAbilitiesGameObject.js"></script>
+        <script src="./game/AdminAbilitiesComponent.js"></script>
+        
+        <script src="./game/UpgradeCardGameObject.js"></script>
+        <script src="./game/UpgradeCardComponent.js"></script>
+        
+        <script src="./game/EnemyBehaviors.js"></script>
+        <script src="./game/EnemyWaveManagerGameObject.js"></script>
+        <script src="./game/EnemyWaveManagerComponent.js"></script>
+        <script src="./game/EnemySpawnerGameObject.js"></script>
+        <script src="./game/EnemySpawnerComponent.js"></script>
+        <script src="./game/EnemyComponent.js"></script>
+        <script src="./game/EnemyGameObject.js"></script>
+        
+        <script src="./game/DeathEffectComponent.js"></script>
+        <script src="./game/DeathEffectLineGameObject.js"></script>
+        <script src="./game/DeathEffectLineComponent.js"></script>
+
+        <script src="./game/PlayerGameObject.js"></script>
+        <script src="./game/PlayerComponent.js"></script>
+        <script src="./game/PlayerPointerComponent.js"></script>
+        <script src="./game/PlayerCursorComponent.js"></script>
+
+        <!-- Load custom fonts -->
+        <link rel="stylesheet" href="./fonts/fonts.css">
+
+        <script>
+            SceneManager.currentScene = new TitleScene()
+            // A list of extra layers in the game, default layers are "default" and "UI"
+            // later layers are drawn first
+            const layers = ["playerWeapon", "player", "enemy", "UICustom"]
+
+            // Collision Layers describe which layers should interact with each other
+            // Defined as a list of lists where each pair will interact with each other
+
+            // Note: Bug where when attempting to get a layer to interact with itself, it does not work
+            const collisionLayers = [["player", "enemy"], ["enemy", "playerWeapon"], ["enemy", "enemy"]]
+            // const collisionLayers = [["player", "enemy"], ["playerWeapon", "enemy"], ["enemy", "enemy"]]
+            const aspectRatio = 1
+            const cameraWidth = 1000
+            const options = {layers: layers, collisionLayers: collisionLayers, aspectRatio: aspectRatio, cameraWidth: cameraWidth}
+            Engine.start(options)
+
+            // Function to convert any CSS color (name, hex, rgb, etc.) to RGB string
+            function colorToRGB(color) {
+                // Create a temporary element to leverage browser's color parsing
+                const tempElem = document.createElement("div");
+                tempElem.style.color = color;
+                document.body.appendChild(tempElem);
+
+                // Get computed color in RGB format
+                const rgb = window.getComputedStyle(tempElem).color;
+
+                // Clean up
+                document.body.removeChild(tempElem);
+
+                return rgb;
+            }
+
+            // Example usage:
+            // console.log(colorToRGB("lightblue"));
+        </script>
+    </body>
+</html>
